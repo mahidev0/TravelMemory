@@ -1,0 +1,18 @@
+[Unit]
+Description=TravelMemory Node.js Backend Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/TravelMemory/backend
+ExecStart=/usr/bin/node /home/ubuntu/TravelMemory/backend/index.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
